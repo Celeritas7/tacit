@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f4f0; --card: #fffefb; --text: #26302e; --soft: #5b6663;
+  --line: #d9d8d1; --control: #848e8a; --accent: #3f6b64; --on-accent: #ffffff; --error: #9a3b2e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151918; --card: #1e2423; --text: #e6e8e4; --soft: #a3aeaa;
+  --line: #333b39; --control: #77827e; --accent: #8db8ae; --on-accent: #10201d; --error: #f0a596;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 1.0625rem/1.55 system-ui, Roboto, sans-serif;
+}
+#app { max-width: 34rem; min-height: 100dvh; margin: 0 auto; padding: env(safe-area-inset-top) 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
+h1 { font-size: 1.6rem; font-weight: 600; line-height: 1.25; margin: 0 0 .5rem; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 1rem; }
+p { margin: 0 0 1rem; }
+.logo { width: 2rem; height: 2rem; color: var(--accent); flex: none; }
+.note { color: var(--soft); font-size: .9375rem; overflow-wrap: anywhere; }
+.status { padding: 40vh 1.25rem 0; text-align: center; color: var(--soft); }
+.error { color: var(--error); }
+
+header { display: flex; align-items: center; gap: .625rem; padding: 1rem 0 2rem; }
+.name { font-size: 1.25rem; font-weight: 600; }
+section { margin-top: 2rem; padding: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 1rem; }
+
+button {
+  min-height: 3rem; width: 100%; padding: .625rem 1.25rem; border-radius: .875rem;
+  border: 1px solid var(--control); background: transparent; color: var(--text); font: inherit; cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button:disabled { opacity: .6; cursor: default; }
+button:focus-visible, .theme input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.gate { min-height: calc(100dvh - 1.5rem); display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.gate .logo { width: 5.5rem; height: 5.5rem; margin: 0 auto 1.25rem; }
+.gate h1 { font-size: 2.25rem; margin: 0; }
+.tagline { color: var(--soft); margin-bottom: 2.5rem; }
+.gate button { margin-bottom: 1rem; }
+
+.theme { border: 0; padding: 0; margin: 0 0 1.25rem; display: flex; gap: .5rem; }
+.theme legend { padding: 0; margin-bottom: .5rem; }
+.theme label { flex: 1; position: relative; }
+.theme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme span { display: grid; place-items: center; min-height: 3rem; border: 1px solid var(--control); border-radius: .875rem; }
+.theme input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
