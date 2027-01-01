@@ -2,7 +2,7 @@
 
 *Knows. Never says.*
 
-A private log for handling people and situations with good judgment. It replaces the earlier Psychology app and will use the same `psychology_*` tables in the General_apps Supabase project.
+A private log for handling people and situations with good judgment. It replaces the earlier Psychology app and uses the same `psychology_*` tables in the General_apps Supabase project. Log entries are rows in `psychology_incidents`.
 
 Plain HTML, CSS and JavaScript, with no build step. GitHub Pages serves `main` from the root.
 
@@ -11,6 +11,8 @@ Plain HTML, CSS and JavaScript, with no build step. GitHub Pages serves `main` f
 In Supabase (General_apps), open **Authentication → URL Configuration → Redirect URLs** and add:
 
     https://celeritas7.github.io/tacit/
+
+Then run the files in `sql/` in order, in the SQL Editor.
 
 ## Privacy
 
@@ -28,7 +30,10 @@ Google sign-in works locally only if `http://localhost:8000/` is also in the red
 |---|---|
 | `index.html` | Page shell and content security policy |
 | `app.js` | Sign-in and screens |
+| `entries.js` | Reading and writing log entries |
 | `theme.js` | Light, dark and automatic appearance |
 | `styles.css` | Design |
 | `config.js` | Public Supabase settings |
+| `sql/` | Database changes, run by hand |
+| `tests/access.sh` | Checks, on a throwaway local Postgres, that one account can't reach another's entries |
 | `vendor/` | Supabase client 2.121.0, unmodified |
