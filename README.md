@@ -31,6 +31,7 @@ Google sign-in works locally only if `http://localhost:8000/` is also in the red
 | `index.html` | Page shell and content security policy |
 | `app.js` | Sign-in and screens |
 | `entries.js` | Reading and writing log entries |
+| `tips.js` | Tip card wording |
 | `theme.js` | Light, dark and automatic appearance |
 | `styles.css` | Design |
 | `config.js` | Public Supabase settings |

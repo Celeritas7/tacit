@@ -1,5 +1,6 @@
 import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
 import { entries, titleFor, PAGE } from "./entries.js";
+import { MANAGER_TIP } from "./tips.js";
 
 const app = document.querySelector("#app");
 const notice = document.querySelector("#notice");
@@ -74,6 +75,7 @@ const card = (e) => {
 async function showHome(mine) {
   draw(`${header(`<a class="link" href="#/settings">Settings</a>`)}
   <main class="with-bar">
+    <a class="card tip-link" href="#/tip"><span class="when">${MANAGER_TIP.name}</span><strong>${MANAGER_TIP.title}</strong></a>
     <h1 tabindex="-1">Your log</h1>
     <div id="list"><p class="note">Loading…</p></div>
   </main>
@@ -235,6 +237,20 @@ async function showForm(mine, id) {
   };
 }
 
+/* ---------- Tip card ---------- */
+function showTip() {
+  const tip = MANAGER_TIP;
+  draw(`${header(backLink("#/", "Your log"))}
+  <main class="with-bar">
+    <p class="note">${tip.name}</p>
+    <h1 tabindex="-1">${tip.title}</h1>
+    <ol class="steps">${tip.steps.map(([name, text]) => `<li><strong>${name}</strong> ${text}</li>`).join("")}</ol>
+    <h2>Short replies</h2>
+    <dl>${tip.replies.map(([moment, words]) => `<div><dt>${moment}</dt><dd>“${words}”</dd></div>`).join("")}</dl>
+  </main>
+  <nav class="bar"><a class="primary" href="#/log">Log how it went</a></nav>`);
+}
+
 /* ---------- Settings ---------- */
 function showSettings() {
   draw(`${header(backLink("#/", "Your log"))}
@@ -259,6 +275,7 @@ function route() {
   const mine = ++visit;
   const [, screen, id, action] = here.split("/");
   if (screen === "log") return showForm(mine);
+  if (screen === "tip") return showTip();
   if (screen === "settings") return showSettings();
   if (screen === "entry" && id) return action === "edit" ? showForm(mine, id) : showEntry(mine, id);
   return showHome(mine);
