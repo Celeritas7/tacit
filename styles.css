@@ -61,6 +61,12 @@ h1:focus { outline: none; }
 .when { color: var(--soft); font-size: .875rem; }
 .gist { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--soft); }
 
+.tip-link { margin-bottom: 2rem; border-color: var(--accent); }
+.steps { margin: 1.5rem 0 2rem; padding: 1.25rem 1.25rem 1.25rem 2.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 1rem; }
+.steps li + li { margin-top: 1rem; }
+.steps li::marker { color: var(--soft); }
+.steps strong { display: block; font-weight: 600; }
+
 dl { margin: 1.5rem 0; }
 dl div { margin-bottom: 1.25rem; }
 dt { color: var(--soft); font-size: .9375rem; }
